@@ -35,7 +35,7 @@ export default function ListeExpeditions() {
   const hasMore = expeditionsToShow < expeditionsIDs?.length;
 
   const expeditionsFiltres = expeditionsUnAUn.filter((q) => {
-    const expedition = q.data;
+    const expedition = q.data ?? {};
 
     // Ne pas filtrer si pas encore charger
     if (q.isLoading || q.isRefetching) return true;

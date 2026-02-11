@@ -119,7 +119,7 @@ export default function CertifierExpeditions() {
   };
 
   const filtered = expeditionsUnAUn.filter((q) => {
-    const e = q.data;
+    const e = q.data ?? {};
 
     // Ne pas filtrer si pas encore charger
     if (q.isLoading || q.isRefetching) return true;
