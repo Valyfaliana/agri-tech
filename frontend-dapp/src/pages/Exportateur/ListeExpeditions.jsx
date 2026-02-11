@@ -14,7 +14,7 @@ export default function ListeExpeditions() {
   const { roles, account } = useUserContext();
 
   // Recuperation de tab listes des ids commandes recoltes
-  const { data: expeditionsIDs } = useExpeditionsIDs();
+  const { data: expeditionsIDs, isLoading } = useExpeditionsIDs();
 
   // Nbr de recoltes par tranche
   const [expeditionsToShow, setExpeditionsToShow] =
@@ -98,7 +98,7 @@ export default function ListeExpeditions() {
                 </tr>
               );
             })}
-            {expeditionsFiltres.length === 0 && (
+            {!isLoading && expeditionsFiltres.length === 0 && (
               <tr>
                 <td colSpan={7} className="text-center text-muted py-4">
                   Aucune expédition

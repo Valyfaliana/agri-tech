@@ -1,7 +1,5 @@
 import { useState } from "react";
-import {
-  getCollecteurExportateurContract,
-} from "../../utils/contract";
+import { getCollecteurExportateurContract } from "../../utils/contract";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   Box,
@@ -22,7 +20,10 @@ import {
 } from "../../utils/ipfsUtils";
 import Skeleton from "react-loading-skeleton";
 import { AnimatePresence, motion } from "framer-motion";
-import { useProduitsIDs, useProduitsUnAUn } from "../../hooks/queries/useProduits";
+import {
+  useProduitsIDs,
+  useProduitsUnAUn,
+} from "../../hooks/queries/useProduits";
 import { useEnregistrementProduit } from "../../hooks/mutations/mutationProduits";
 
 // Nbr de recoltes par chargement
@@ -40,7 +41,7 @@ function ListeProduits() {
   const nav = useNavigate();
 
   // Recuperer tab des ids produits
-  const { data: produitsIDs } = useProduitsIDs();
+  const { data: produitsIDs, isLoading } = useProduitsIDs();
 
   // Nbr de produtis par tranche
   const [produitsToShow, setProduitsToShow] = useState(NBR_ITEMS_PAR_PAGE);
@@ -413,7 +414,9 @@ function ListeProduits() {
             )}
           </div>
         ) : (
-          <div className="text-center text-muted">Aucun produit trouver.</div>
+          !isLoading && (
+            <div className="text-center text-muted">Aucun produit trouver.</div>
+          )
         )}
 
         {showLotModal && (

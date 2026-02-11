@@ -19,7 +19,10 @@ import {
 import { useUserContext } from "../../context/useContextt";
 import Skeleton from "react-loading-skeleton";
 import { AnimatePresence, motion } from "framer-motion";
-import { useCommandesRecoltesIDs, useCommandesRecoltesUnAUn } from "../../hooks/queries/useCommandesRecoltes";
+import {
+  useCommandesRecoltesIDs,
+  useCommandesRecoltesUnAUn,
+} from "../../hooks/queries/useCommandesRecoltes";
 import {
   useConditionTransportCommandeRecolte,
   useUpdateStatusTransportCommandeRecolte,
@@ -52,7 +55,10 @@ function LivraisonRecolte() {
 
   // COMMANDES RECOLTES ==================================================================
   // Recuperer le tab qui contient tous les ids commandes recoltes
-  const { data: commandesRecoltesIDs = [] } = useCommandesRecoltesIDs();
+  const {
+    data: commandesRecoltesIDs = [],
+    isLoading: isLoadingCommandesRecoltes,
+  } = useCommandesRecoltesIDs();
   // Nbr de commandes recoltes par tranche
   const [commandesRecoltesToShow, setCommandesRecoltesToShow] =
     useState(NBR_ITEMS_PAR_PAGE);
@@ -84,7 +90,8 @@ function LivraisonRecolte() {
     if (q.isLoading || q.isRefetching) return true;
 
     // Ne pas garder les commandes qui n'apartient pas a l'user si user est collecteur
-    if (commande.isProprietaire !== undefined && !commande.isProprietaire) return false;
+    if (commande.isProprietaire !== undefined && !commande.isProprietaire)
+      return false;
 
     return true;
   });
@@ -145,7 +152,8 @@ function LivraisonRecolte() {
       if (q.isLoading || q.isRefetching) return true;
 
       // Ne pas garder les commandes qui n'apartient pas a l'user si user est collecteur
-      if (commande.isProprietaire !== undefined && !commande.isProprietaire) return false;
+      if (commande.isProprietaire !== undefined && !commande.isProprietaire)
+        return false;
 
       return true;
     }
@@ -424,122 +432,122 @@ function LivraisonRecolte() {
         >
           <AnimatePresence>
             {isRecolteOpen &&
-              (commandesRecoltesFiltres.length > 0 ? (
-                commandesRecoltesFiltres.map((q, index) => {
-                  const cmd = q.data;
+              (commandesRecoltesFiltres.length > 0
+                ? commandesRecoltesFiltres.map((q, index) => {
+                    const cmd = q.data;
 
-                  // Skeleton si la commande est en cours de chargement
-                  if (q.isLoading || q.isRefetching)
-                    return (
-                      <div className="col-md-4" key={index}>
-                        <Skeleton
-                          width={"100%"}
-                          height={"100%"}
-                          style={{ minHeight: 200 }}
-                        />
-                      </div>
-                    );
-
-                  return (
-                    <motion.div
-                      key={index}
-                      className="col-md-4"
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5 }}
-                    >
-                      <div className="card shadow-sm p-3 mb-3">
-                        <div className="d-flex justify-content-between align-items-center mb-2">
-                          <h4 className="card-title my-2">
-                            Commande Récolte#{cmd.id}
-                          </h4>
-                        </div>
-
-                        <p>
-                          <Sprout size={16} className="me-2 text-success" />
-                          <strong>Récolte:</strong> #{cmd.idRecolte}
-                        </p>
-                        <p>
-                          <Package2 size={16} className="me-2 text-success" />
-                          <strong>Quantité:</strong> {cmd.quantite} kg
-                        </p>
-                        <p>
-                          <User size={16} className="me-2 text-success" />
-                          <strong>Producteur:</strong>{" "}
-                          {cmd.producteur?.nom || "N/A"}
-                        </p>
-                        <p>
-                          <User size={16} className="me-2 text-success" />
-                          <strong>Collecteur:</strong>{" "}
-                          {cmd.collecteur?.nom || "N/A"}
-                        </p>
-                        <p>
-                          <Fingerprint
-                            size={16}
-                            className="me-2 text-success"
+                    // Skeleton si la commande est en cours de chargement
+                    if (q.isLoading || q.isRefetching)
+                      return (
+                        <div className="col-md-4" key={index}>
+                          <Skeleton
+                            width={"100%"}
+                            height={"100%"}
+                            style={{ minHeight: 200 }}
                           />
-                          <strong>Hash transaction:</strong>{" "}
-                          {cmd.hashTransaction?.slice(0, 6)}...
-                          {cmd.hashTransaction?.slice(-4)}
-                        </p>
-                        <p>
-                          <Truck size={16} className="me-2 text-success" />
-                          <strong>Transport:</strong>{" "}
-                          {getStatutTransportLabel(cmd.statutTransport)}
-                        </p>
+                        </div>
+                      );
 
-                        <div className="d-flex gap-2 mt-3">
-                          {!cmd.enregistrerCondition && (
-                            <button
-                              className="btn btn-outline-primary btn-sm"
-                              onClick={() => {
-                                setShowConditionModal(`recolte-${cmd.id}`);
-                              }}
-                            >
-                              Condition de transport
-                            </button>
-                          )}
-                          {cmd.statutTransport === 0 &&
-                            cmd.enregistrerCondition && (
+                    return (
+                      <motion.div
+                        key={index}
+                        className="col-md-4"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <div className="card shadow-sm p-3 mb-3">
+                          <div className="d-flex justify-content-between align-items-center mb-2">
+                            <h4 className="card-title my-2">
+                              Commande Récolte#{cmd.id}
+                            </h4>
+                          </div>
+
+                          <p>
+                            <Sprout size={16} className="me-2 text-success" />
+                            <strong>Récolte:</strong> #{cmd.idRecolte}
+                          </p>
+                          <p>
+                            <Package2 size={16} className="me-2 text-success" />
+                            <strong>Quantité:</strong> {cmd.quantite} kg
+                          </p>
+                          <p>
+                            <User size={16} className="me-2 text-success" />
+                            <strong>Producteur:</strong>{" "}
+                            {cmd.producteur?.nom || "N/A"}
+                          </p>
+                          <p>
+                            <User size={16} className="me-2 text-success" />
+                            <strong>Collecteur:</strong>{" "}
+                            {cmd.collecteur?.nom || "N/A"}
+                          </p>
+                          <p>
+                            <Fingerprint
+                              size={16}
+                              className="me-2 text-success"
+                            />
+                            <strong>Hash transaction:</strong>{" "}
+                            {cmd.hashTransaction?.slice(0, 6)}...
+                            {cmd.hashTransaction?.slice(-4)}
+                          </p>
+                          <p>
+                            <Truck size={16} className="me-2 text-success" />
+                            <strong>Transport:</strong>{" "}
+                            {getStatutTransportLabel(cmd.statutTransport)}
+                          </p>
+
+                          <div className="d-flex gap-2 mt-3">
+                            {!cmd.enregistrerCondition && (
                               <button
-                                className="btn btn-success btn-sm"
-                                onClick={() =>
-                                  handleSubmitStatutRecolte(cmd.id)
-                                }
-                                disabled={btnLoading}
+                                className="btn btn-outline-primary btn-sm"
+                                onClick={() => {
+                                  setShowConditionModal(`recolte-${cmd.id}`);
+                                }}
                               >
-                                {btnLoading ? "Livraison..." : "Livrer"}
+                                Condition de transport
                               </button>
                             )}
-                          {cmd.enregistrerCondition && (
-                            <button
-                              className="btn btn-outline-success btn-sm"
-                              onClick={() => {
-                                setDetailsCondition({
-                                  temperature: cmd.temperature || null,
-                                  humidite: cmd.humidite || null,
-                                  cidRapportTransport:
-                                    cmd.cidRapportTransport || null,
-                                  dureeTransport: cmd.dureeTransport,
-                                  lieuDepart: cmd.lieuDepart,
-                                  destination: cmd.destination,
-                                });
-                                setShowDetailsModal(true);
-                              }}
-                            >
-                              Voir détails conditions
-                            </button>
-                          )}
+                            {cmd.statutTransport === 0 &&
+                              cmd.enregistrerCondition && (
+                                <button
+                                  className="btn btn-success btn-sm"
+                                  onClick={() =>
+                                    handleSubmitStatutRecolte(cmd.id)
+                                  }
+                                  disabled={btnLoading}
+                                >
+                                  {btnLoading ? "Livraison..." : "Livrer"}
+                                </button>
+                              )}
+                            {cmd.enregistrerCondition && (
+                              <button
+                                className="btn btn-outline-success btn-sm"
+                                onClick={() => {
+                                  setDetailsCondition({
+                                    temperature: cmd.temperature || null,
+                                    humidite: cmd.humidite || null,
+                                    cidRapportTransport:
+                                      cmd.cidRapportTransport || null,
+                                    dureeTransport: cmd.dureeTransport,
+                                    lieuDepart: cmd.lieuDepart,
+                                    destination: cmd.destination,
+                                  });
+                                  setShowDetailsModal(true);
+                                }}
+                              >
+                                Voir détails conditions
+                              </button>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  );
-                })
-              ) : (
-                <div className="text-center text-muted">
-                  Aucune commandes recoltes trouvée.
-                </div>
-              ))}
+                      </motion.div>
+                    );
+                  })
+                : !isLoadingCommandesRecoltes && (
+                    <div className="text-center text-muted">
+                      Aucune commandes recoltes trouvée.
+                    </div>
+                  ))}
           </AnimatePresence>
           {/* Btn pour charger plus de commandes recoltes */}
           {hasMoreCommandesRecoltes && isRecolteOpen && (

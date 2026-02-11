@@ -44,7 +44,8 @@ function StockExportateur() {
   const { roles, account } = useUserContext();
 
   // Recuperation de tab listes des ids commandes recoltes
-  const { data: commandesLotsProduitsIDs } = useCommandesLotsProduitsIDs();
+  const { data: commandesLotsProduitsIDs, isLoading } =
+    useCommandesLotsProduitsIDs();
 
   // Nbr de recoltes par tranche
   const [commandesLotsProduitsToShow, setCommandesLotsProduitsToShow] =
@@ -392,7 +393,9 @@ function StockExportateur() {
             )}
           </div>
         ) : (
-          <div className="text-center text-muted">Aucune commande trouver.</div>
+          !isLoading && (
+            <div className="text-center text-muted">Aucune stock trouver.</div>
+          )
         )}
       </div>
 

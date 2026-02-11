@@ -16,7 +16,7 @@ function MesParcelles() {
   const { roles, account } = useUserContext();
 
   // Recuperation de la liste de id lots produits
-  const { data: parcellesIDs } = useParcellesIDs();
+  const { data: parcellesIDs, isLoading } = useParcellesIDs();
 
   // Nbr de recoltes par tranche
   const [parcellesToShow, setParcellesToShow] = useState(NBR_ITEMS_PAR_PAGE);
@@ -151,10 +151,10 @@ function MesParcelles() {
             <p className="text-muted mb-0">
               {parcellesFiltres.length > 0 && (
                 <>
-                  {parcellesFiltres.filter((q) => q.data?.cid).length} parcelles avec données
-                  IPFS,
-                  {parcellesFiltres.filter((q) => !q.data?.cid).length} parcelles sans
-                  données IPFS
+                  {parcellesFiltres.filter((q) => q.data?.cid).length} parcelles
+                  avec données IPFS,
+                  {parcellesFiltres.filter((q) => !q.data?.cid).length}{" "}
+                  parcelles sans données IPFS
                 </>
               )}
             </p>
@@ -194,9 +194,11 @@ function MesParcelles() {
                 })}
               </div>
             ) : (
-              <div className="text-center text-muted">
-                Aucune parcelle trouver.
-              </div>
+              !isLoading && (
+                <div className="text-center text-muted">
+                  Aucune parcelle trouver.
+                </div>
+              )
             )}
           </AnimatePresence>
 

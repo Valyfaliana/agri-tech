@@ -31,7 +31,7 @@ function ListeRecoltes() {
   const { roles, account } = useUserContext();
 
   // Recuperation tab des ids recoltes
-  const { data: recoltesIDs } = useRecoltesIDs();
+  const { data: recoltesIDs, isLoading } = useRecoltesIDs();
 
   // Nbr de recoltes par tranche
   const [recoltesToShow, setRecoltesToShow] = useState(NBR_RECOLTES_PAR_PAGE);
@@ -312,10 +312,10 @@ function ListeRecoltes() {
           <p className="text-muted mb-0">
             {recoltesFiltres.length > 0 && (
               <>
-                {recoltesFiltres.filter((q) => q.data?.cid).length} récoltes avec données
-                IPFS,
-                {recoltesFiltres.filter((q) => !q.data?.cid).length} récoltes sans données
-                IPFS
+                {recoltesFiltres.filter((q) => q.data?.cid).length} récoltes
+                avec données IPFS,
+                {recoltesFiltres.filter((q) => !q.data?.cid).length} récoltes
+                sans données IPFS
                 {recoltesFiltres.filter((q) => q.data?.saison).length > 0 && (
                   <>
                     {" | "}
@@ -434,7 +434,11 @@ function ListeRecoltes() {
             </AnimatePresence>
           </div>
         ) : (
-          <div className="text-center text-muted">Aucune récolte trouvée.</div>
+          !isLoading && (
+            <div className="text-center text-muted">
+              Aucune récolte trouvée.
+            </div>
+          )
         )}
 
         {/* Btn pour charger plus de recoltes */}

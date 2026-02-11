@@ -19,7 +19,7 @@ export default function CertifierExpeditions() {
   const { roles, account } = useUserContext();
 
   // Recuperation de tab listes des ids commandes recoltes
-  const { data: expeditionsIDs } = useExpeditionsIDs();
+  const { data: expeditionsIDs, isLoading } = useExpeditionsIDs();
 
   // Nbr de recoltes par tranche
   const [expeditionsToShow, setExpeditionsToShow] =
@@ -28,9 +28,6 @@ export default function CertifierExpeditions() {
 
   // Utilisation cache pour la liste des commandes recoltes.
   const expeditionsUnAUn = useExpeditionsUnAUn(idsToFetch, roles, account);
-
-  // Check si il y a encore des data en loading
-  const loading = expeditionsUnAUn.some((q) => q.isFetching);
 
   // Charger 9 de plus
   const chargerPlus = (plus = NBR_ITEMS_PAR_PAGE) => {
@@ -222,7 +219,7 @@ export default function CertifierExpeditions() {
                   </motion.tr>
                 );
               })}
-              {loading === false && filtered.length === 0 && (
+              {!isLoading && filtered.length === 0 && (
                 <tr>
                   <td colSpan={7} className="text-center text-muted py-4">
                     Aucune expédition

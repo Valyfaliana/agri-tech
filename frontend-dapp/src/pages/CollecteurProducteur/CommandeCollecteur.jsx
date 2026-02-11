@@ -6,7 +6,10 @@ import { getIPFSURL } from "../../utils/ipfsUtils";
 import Skeleton from "react-loading-skeleton";
 import CommandeRecolteCard from "../../components/Tools/CommandeRecolteCard";
 import { AnimatePresence, motion } from "framer-motion";
-import { useCommandesRecoltesIDs, useCommandesRecoltesUnAUn } from "../../hooks/queries/useCommandesRecoltes";
+import {
+  useCommandesRecoltesIDs,
+  useCommandesRecoltesUnAUn,
+} from "../../hooks/queries/useCommandesRecoltes";
 import {
   usePayerCommandeRecolte,
   useValiderCommandeRecolte,
@@ -30,13 +33,14 @@ function CommandeCollecteur() {
   const { roles, account } = useUserContext();
 
   // Recuperation de tab listes des ids commandes recoltes
-  const { data: commandesRecoltesIDs } = useCommandesRecoltesIDs();
+  const { data: commandesRecoltesIDs, isLoading } = useCommandesRecoltesIDs();
 
   // Nbr de recoltes par tranche
   const [commandesRecoltesToShow, setCommandesRecoltesToShow] = useState(
     NBR_COMMANDES_PAR_PAGE
   );
-  const idsToFetch = commandesRecoltesIDs?.slice(0, commandesRecoltesToShow) || [];
+  const idsToFetch =
+    commandesRecoltesIDs?.slice(0, commandesRecoltesToShow) || [];
 
   // Utilisation cache pour la liste des commandes recoltes.
   const commandesUnAUn = useCommandesRecoltesUnAUn(idsToFetch, roles, account);
@@ -67,7 +71,9 @@ function CommandeCollecteur() {
   const handlePayer = async (commandeId) => {
     setBtnLoading(true);
     try {
-      const commande = (commandesFiltres.find((q) => q.data?.id === commandeId)).data;
+      const commande = commandesFiltres.find(
+        (q) => q.data?.id === commandeId
+      ).data;
 
       // Effectuer le paiement
       // Les paramètres sont: idCommande, montant, mode
@@ -80,7 +86,7 @@ function CommandeCollecteur() {
 
       // Fermer le modal
       setShowModal(false);
-      
+
       // Nettoyer l'erreur associée le cas échéant
       setCommandeErrors((prev) => {
         const next = { ...prev };
@@ -304,7 +310,11 @@ function CommandeCollecteur() {
             </AnimatePresence>
           </div>
         ) : (
-          <div className="text-center text-muted">Aucune commande trouvée.</div>
+          !isLoading && (
+            <div className="text-center text-muted">
+              Aucune commande trouvée.
+            </div>
+          )
         )}
 
         {/* Btn pour charger plus de recoltes */}

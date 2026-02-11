@@ -1,8 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useState } from "react";
-import {
-  URL_BLOCK_SCAN,
-} from "../../utils/contract";
+import { URL_BLOCK_SCAN } from "../../utils/contract";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   Group,
@@ -44,7 +42,7 @@ function ListeLotProduits() {
   const nav = useNavigate();
 
   // Recuperation de la liste de id lots produits
-  const { data: lotsProduitsIDs } = useLotsProduitsIDs();
+  const { data: lotsProduitsIDs, isLoading } = useLotsProduitsIDs();
 
   // Nbr de recoltes par tranche
   const [lotsProduitsToShow, setLotsProduitsToShow] =
@@ -440,7 +438,9 @@ function ListeLotProduits() {
             )}
           </div>
         ) : (
-          <div className="text-center text-muted">Aucun produit trouver.</div>
+          !isLoading && (
+            <div className="text-center text-muted">Aucun produit trouver.</div>
+          )
         )}
       </div>
 
