@@ -104,33 +104,40 @@ export const getAllDataAnterieur = async (_idCommandeProduits) => {
  * @returns {object}
  */
 export const getDetailsExpeditionByRef = async (_ref) => {
-  const contrat = await getExportateurClientContract();
-  // recuperer info on-chain
-  const expeditionOnChain = await contrat.getExpeditionByReference(_ref);
+  try {
+    const contrat = await getExportateurClientContract();
+    // recuperer info on-chain
+    const expeditionOnChain = await contrat.getExpeditionByReference(_ref);
 
-  // convertir en array
-  const idCommandeProduit = Object.values(expeditionOnChain.idCommandeProduit);
+    // convertir en array
+    const idCommandeProduit = Object.values(
+      expeditionOnChain.idCommandeProduit
+    );
 
-  let expeditionComplet = {
-    id: Number(expeditionOnChain.id),
-    ref: expeditionOnChain.ref,
-    idCommandeProduit: idCommandeProduit.map((el) => Number(el)),
-    quantite: Number(expeditionOnChain.quantite),
-    prix: Number(expeditionOnChain.prix),
-    exportateur: await getActeur(expeditionOnChain.exportateur),
-    cid: expeditionOnChain.cid,
-    rootMerkle: expeditionOnChain.rootMerkle,
-    certifier: expeditionOnChain.certifier,
-    cidCertificat: expeditionOnChain.cidCertificat,
-  };
-  // recuperer info off-chain
-  const expeditionIpfs = await getFileFromPinata(expeditionComplet.cid);
-  expeditionComplet = {
-    ...expeditionComplet,
-    ...expeditionIpfs.data.items,
-    ...expeditionIpfs?.keyvalues,
-  };
-  return expeditionComplet;
+    let expeditionComplet = {
+      id: Number(expeditionOnChain.id),
+      ref: expeditionOnChain.ref,
+      idCommandeProduit: idCommandeProduit.map((el) => Number(el)),
+      quantite: Number(expeditionOnChain.quantite),
+      prix: Number(expeditionOnChain.prix),
+      exportateur: await getActeur(expeditionOnChain.exportateur),
+      cid: expeditionOnChain.cid,
+      rootMerkle: expeditionOnChain.rootMerkle,
+      certifier: expeditionOnChain.certifier,
+      cidCertificat: expeditionOnChain.cidCertificat,
+    };
+    // recuperer info off-chain
+    const expeditionIpfs = await getFileFromPinata(expeditionComplet.cid);
+    expeditionComplet = {
+      ...expeditionComplet,
+      ...expeditionIpfs.data.items,
+      ...expeditionIpfs?.keyvalues,
+    };
+    return expeditionComplet;
+  } catch (error) {
+    console.error("Erreur recuperation expedition by ref : ", error);
+    throw new Error("Erreur recuperation expedition by ref");
+  }
 };
 
 /**

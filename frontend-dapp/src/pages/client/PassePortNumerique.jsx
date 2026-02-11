@@ -93,7 +93,7 @@ function PassePortNumerique() {
       nav("/espace-client");
       return;
     }
-  }, [ref]);
+  }, [ref, isErrorExpeditionVPS]);
 
   // Afficher badge authentifier apres que tous les loading soient mis a false
   useEffect(() => {

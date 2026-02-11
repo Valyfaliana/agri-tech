@@ -79,7 +79,13 @@ export function useExpeditionsIDs() {
 export function useExpeditionByRef(ref) {
   return useQuery({
     queryKey: EXPEDITIONS_KEYS.reference(ref),
-    queryFn: async () => await getDetailsExpeditionByRef(ref),
+    queryFn: async () => {
+      try {
+        return await getDetailsExpeditionByRef(ref);
+      } catch {
+        /* empty */
+      }
+    },
     // Gestion d'erreur custom
     throwOnError: false, // Pas de throw, géré localement
   });
