@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable react/prop-types */
 import { Sprout, User } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getUrlDownloadFilePinata } from "../../../utils/ipfsUtils";
@@ -51,6 +53,7 @@ const RecolteDetails = ({ recolte }) => {
         </div>
         {/* Intrants utiliser */}
         <div className="col-md-6 mb-3">
+          <strong>Intrants utilisés:</strong> <br />
           {/* Afficher les intrants utilisés avec le composant dédié */}
           <IntrantsDisplay
             intrants={recolte.intrantsUtilises}

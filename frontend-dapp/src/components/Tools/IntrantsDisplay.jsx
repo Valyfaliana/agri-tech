@@ -1,4 +1,4 @@
-import React from "react";
+/* eslint-disable react/prop-types */
 import { validateIntrantForHarvest } from "../../utils/ipfsUtils";
 
 const IntrantsDisplay = ({
@@ -26,7 +26,6 @@ const IntrantsDisplay = ({
   if (!intrants || intrants.length === 0) {
     return (
       <div className="mb-2">
-        <strong>Intrants utilisés:</strong>
         {dateRecolte && (
           <div className="mt-1 mb-1">
             <small className="text-muted">{formatPeriodeApplication()}</small>
@@ -43,7 +42,6 @@ const IntrantsDisplay = ({
 
   return (
     <div className="mb-2">
-      <strong>Intrants utilisés:</strong>
       {dateRecolte && (
         <div className="mt-1 mb-1">
           <small className="text-muted">{formatPeriodeApplication()}</small>

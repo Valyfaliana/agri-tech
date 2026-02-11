@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { URL_BLOCK_SCAN } from "../../utils/contract";
 import { getIPFSURL } from "../../utils/ipfsUtils";
 import IntrantsDisplay from "./IntrantsDisplay";
@@ -75,6 +76,7 @@ const RecolteCard = ({ recolte }) => {
         )}
 
         {/* Afficher les intrants utilisés avec le composant dédié */}
+        <strong>Intrants utilisés:</strong>
         <IntrantsDisplay
           intrants={recolte.intrantsUtilises}
           maxVisible={3}

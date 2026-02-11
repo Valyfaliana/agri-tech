@@ -32,6 +32,7 @@ import {
   useParcellesExpedition,
   useRecoltesExpedition,
 } from "../../hooks/queries/useExpeditions";
+import IntrantsDisplay from "../../components/Tools/IntrantsDisplay";
 
 // url : passe-port-numerique-client/:ref
 function PassePortNumerique() {
@@ -415,7 +416,7 @@ function PassePortNumerique() {
                 <div className="col-md-6">
                   <div className="mb-3">
                     <p className="mb-2">
-                      <strong>Récolte:</strong> <br />
+                      <strong>Date de Récolte:</strong> <br />
                       {/* Listes dates de recoltes */}
                       {recoltesVPS.length > 0 &&
                         recoltesVPS.map((recolte) => (
@@ -441,8 +442,19 @@ function PassePortNumerique() {
                             key={recolte.id}
                             style={{ background: "var(--madtx-green)" }}
                           >
-                            Certificat #{index + 1}
+                            Certificat {index + 1}
                           </a>
+                        ))}
+                    </p>
+                    <p className="mb-2">
+                      <strong>Intrants utilisés:</strong> <br />
+                      {/* Liste des intrants utilises */}
+                      {recoltesVPS.length > 0 &&
+                        recoltesVPS.map((recolte, index) => (
+                          <IntrantsDisplay
+                            intrants={recolte.intrantsUtilises}
+                            key={index}
+                          />
                         ))}
                     </p>
                   </div>
@@ -593,10 +605,10 @@ function PassePortNumerique() {
       {/* BTN DETAILS EXPEDITION */}
       <div className="d-flex justify-content-center align-items-center mt-5 col">
         <Link
-          className="btn btn-lg btn-agrichain"
+          className="btn btn-lg btn-agrichain shadow-lg"
           to={`/client-detail-expedition/${ref}`}
         >
-          Détails
+          Plus de Détails
         </Link>
       </div>
     </div>
