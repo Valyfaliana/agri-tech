@@ -31,7 +31,7 @@ const EspaceClient = () => {
             <input
               type="text"
               className="form-control"
-              placeholder="Entrez une référence produit (ex: REF-12345)"
+              placeholder="Entrez une référence produit (ex: EXP-177083973533)"
               value={reference}
               onChange={(e) => setReference(e.target.value)}
             />
