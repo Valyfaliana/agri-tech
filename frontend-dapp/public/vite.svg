@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 256 256" fill="none">
+  <!-- Cercle extérieur -->
+  <circle cx="128" cy="128" r="100" stroke="#15803D" stroke-width="6" fill="none"/>
+
+  <!-- Labyrinthe interne niveau 1 -->
+  <path d="M66 128a62 62 0 0 1 124 0h-20a42 42 0 1 0-84 0z" stroke="#A16207" stroke-width="4" fill="none"/>
+
+  <!-- Labyrinthe interne niveau 2 -->
+  <path d="M90 128a38 38 0 0 1 76 0h-16a22 22 0 1 0-44 0z" stroke="#15803D" stroke-width="4" fill="none"/>
+
+  <!-- Connexions -->
+  <line x1="128" y1="28" x2="128" y2="58" stroke="#A16207" stroke-width="3"/>
+  <line x1="228" y1="128" x2="198" y2="128" stroke="#A16207" stroke-width="3"/>
+  <line x1="128" y1="228" x2="128" y2="198" stroke="#A16207" stroke-width="3"/>
+  <line x1="28" y1="128" x2="58" y2="128" stroke="#A16207" stroke-width="3"/>
+</svg>

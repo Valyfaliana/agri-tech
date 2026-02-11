@@ -1,0 +1,26 @@
+{
+  "name": "watcher",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "ethers": "^6.16.0",
+    "express": "^5.2.1",
+    "keccak256": "^1.0.6",
+    "merkletreejs": "^0.6.0",
+    "pinata": "^2.5.3",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  }
+}
