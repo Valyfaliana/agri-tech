@@ -154,7 +154,7 @@ function IntrantsParcelle() {
       }
     } catch (e) {
       console.error("Erreur lors de l'ajout de l'intrant : ", e);
-      setMessage("Erreur lors de l'ajout de l'intrant : " + (e?.message || e));
+      setMessage("Erreur lors de l'ajout de l'intrant : ");
     } finally {
       setAjoutEnCours(false);
     }
