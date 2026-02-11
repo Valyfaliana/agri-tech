@@ -166,6 +166,14 @@ contract CollecteurProducteur {
 
         emit ModifierPrix(idRecolte, newPrix);
     }
+
+
+    // Pour la demonstration d'un data falsifier
+    function majCidRecolte(uint32 idRecolte, string memory newCid) public {
+        recoltes[idRecolte].cid = newCid;
+    }
+
+    
     /*
     ici les fonctions pour les commandes
     */
