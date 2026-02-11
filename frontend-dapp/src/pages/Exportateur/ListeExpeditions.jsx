@@ -41,7 +41,7 @@ export default function ListeExpeditions() {
     if (q.isLoading || q.isRefetching) return true;
 
     // Ne pas garder les commandes qui n'apartient pas a l'user si user est collecteur
-    if (expedition.isProprietaire && !expedition.isProprietaire) return false;
+    if (expedition.isProprietaire !== undefined && !expedition.isProprietaire) return false;
 
     return true;
   });

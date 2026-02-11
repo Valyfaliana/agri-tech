@@ -125,7 +125,7 @@ export default function CertifierExpeditions() {
     if (q.isLoading || q.isRefetching) return true;
 
     // Ne pas garder les commandes qui n'apartient pas a l'user si user est collecteur
-    if (e.isProprietaire && !e.isProprietaire) return false;
+    if (e.isProprietaire !== undefined && !e.isProprietaire) return false;
 
     return onlyPending ? !e.certifier : true;
   });
