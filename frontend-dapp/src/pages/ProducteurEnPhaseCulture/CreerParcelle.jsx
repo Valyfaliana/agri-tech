@@ -129,7 +129,7 @@ function CreerParcelle() {
 
             <div className="mb-3">
               <label htmlFor="dateRecolte" className="form-label">
-                Date de récolte prévue
+                Date de début culture
               </label>
               <input
                 type="date"

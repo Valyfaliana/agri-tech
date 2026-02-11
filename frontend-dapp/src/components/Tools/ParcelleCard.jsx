@@ -136,6 +136,13 @@ const ParcelleCard = ({
     }
   };
 
+  const handleMapRedirect = () => {
+    if (parcelle.location && parcelle.location.lat && parcelle.location.lng) {
+      const mapUrl = `https://www.google.com/maps?q=${parcelle.location.lat},${parcelle.location.lng}`;
+      window.open(mapUrl, "_blank");
+    }
+  };
+
   return (
     <div
       className="card shadow-sm p-3 position-relative"
@@ -168,14 +175,25 @@ const ParcelleCard = ({
         <p>
           <MapPin size={16} className="me-2 text-success" />
           <strong>Localisation:</strong>
-          {location && location.lat && location.lng
-            ? `${location.lat.toFixed(4)}, ${location.lng.toFixed(4)}`
-            : "Non spécifiée"}
+          {location && location.lat && location.lng ? (
+            <button
+              className="btn btn-link p-0 ms-2"
+              onClick={() => handleMapRedirect()}
+              style={{
+                textDecoration: "underline",
+                color: "var(--madtx-green)",
+              }}
+            >
+              {`${location.lat.toFixed(4)}, ${location.lng.toFixed(4)}`}
+            </button>
+          ) : (
+            "Non spécifiée"
+          )}
         </p>
 
         <p>
           <Calendar size={16} className="me-2 text-success" />
-          <strong>Date de récolte prévue:</strong> {dateRecolte}
+          <strong>Date de début culture:</strong> {dateRecolte}
         </p>
 
         <p>
