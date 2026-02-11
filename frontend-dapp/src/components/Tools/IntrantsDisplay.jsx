@@ -56,7 +56,7 @@ const IntrantsDisplay = ({
             dateRecoltePrecedente
           );
 
-          let badgeClass = "bg-secondary";
+          let badgeClass = "bg-success";
           if (dateRecolte) {
             badgeClass = conformeRegle ? "bg-success" : "bg-warning text-dark";
           }

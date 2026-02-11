@@ -446,7 +446,7 @@ function PassePortNumerique() {
                           </a>
                         ))}
                     </p>
-                    <p className="mb-2">
+                    <div className="mb-2">
                       <strong>Intrants utilisés:</strong> <br />
                       {/* Liste des intrants utilises */}
                       {recoltesVPS.length > 0 &&
@@ -456,7 +456,7 @@ function PassePortNumerique() {
                             key={index}
                           />
                         ))}
-                    </p>
+                    </div>
                   </div>
                 </div>
               )}

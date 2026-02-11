@@ -42,8 +42,8 @@ export const URL_BLOCK_SCAN = "https://amoy.polygonscan.com/tx/";
 // export const DEBUT_EXPEDITION = 1;
 
 // Ignorer les Anciennes valeurs obseletes (remettre si nécessaire)
-export const DEBUT_PARCELLE = 26;
-export const DEBUT_RECOLTE = 21;
+export const DEBUT_PARCELLE = 32;
+export const DEBUT_RECOLTE = 24;
 export const DEBUT_COMMANDE_RECOLTE = 29;
 export const DEBUT_PRODUIT = 19;
 export const DEBUT_COMMANDE_LOT_PRODUIT = 40;

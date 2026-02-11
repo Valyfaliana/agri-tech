@@ -344,9 +344,6 @@ function ListeRecoltes() {
               est définie par la période du premier intrant jusqu&apos;à la
               récolte, avec un numéro séquentiel par parcelle.
               <span className="badge bg-success ms-1">✓ Dynamique</span>
-              <span className="badge bg-warning text-dark ms-1">
-                ⚠️ Ancien système
-              </span>
             </small>
           </div>
         </div>
