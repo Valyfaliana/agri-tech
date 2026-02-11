@@ -37,12 +37,12 @@ export function useAddIntantParcelle() {
 
   return useMutation({
     mutationFn: async (args) => {
-      await addIntrantToParcelleMaster(
+      const res = await addIntrantToParcelleMaster(
         args.parcelle,
         args.intrant,
         args.dateAjoutISO
       );
-      return { id: args.parcelle.id };
+      return { ...res, id: args.parcelle.id };
     },
 
     onSuccess: (receipt) => {
