@@ -178,7 +178,7 @@ export default function CertifierExpeditions() {
           <tbody>
             <AnimatePresence>
               {filtered.map((q, index) => {
-                const e = q.data;
+                const e = q.data ?? {};
 
                 // Skeleton si encours de chargement
                 if (q.isLoading || q.isRefetching)

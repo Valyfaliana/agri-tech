@@ -66,7 +66,7 @@ export default function ListeExpeditions() {
           </thead>
           <tbody>
             {expeditionsFiltres.map((q, index) => {
-              const e = q.data;
+              const e = q.data ?? {};
 
               // Skeleton si chargement de donnee
               if (q.isLoading || q.isRefetching)
