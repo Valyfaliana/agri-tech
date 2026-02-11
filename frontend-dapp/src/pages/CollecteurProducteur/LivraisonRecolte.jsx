@@ -84,7 +84,7 @@ function LivraisonRecolte() {
 
   // Filtrage commandes recoltes du cache
   const commandesRecoltesFiltres = commandesRecoltesUnAUn.filter((q) => {
-    const commande = q.data;
+    const commande = q.data ?? {};
 
     // Ne pas filtrer si pas encore charger
     if (q.isLoading || q.isRefetching) return true;
@@ -434,7 +434,7 @@ function LivraisonRecolte() {
             {isRecolteOpen &&
               (commandesRecoltesFiltres.length > 0
                 ? commandesRecoltesFiltres.map((q, index) => {
-                    const cmd = q.data;
+                    const cmd = q.data ?? {};
 
                     // Skeleton si la commande est en cours de chargement
                     if (q.isLoading || q.isRefetching)
