@@ -288,9 +288,9 @@ export const getExpedition = async (id, roles = [], account = "") => {
   try {
     const exp = await exportateurClientRead.read("getExpedition", id);
 
-    // ignore les expeditions n'appartenant pas a l'exportateur
+    // ignore les expeditions n'appartenant pas a l'exportateur et non certificateur
     if (
-      hasRole(roles, 6) &&
+      hasRole(roles, 6) && !hasRole(roles, 2) && 
       account.toLowerCase() !== exp.exportateur.toLowerCase()
     )
       return { isProprietaire: false };
