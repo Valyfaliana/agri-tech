@@ -8,13 +8,13 @@ import {
   uploadIntrant,
   getIPFSURL,
   getFileFromPinata,
-  getMetadataFromPinata,
   uploadToIPFS,
 } from "../../utils/ipfsUtils";
 import myPinataSDK from "../../utils/pinata";
 import { raccourcirChaine } from "../../utils/stringUtils";
 import { producteurEnPhaseCultureRead } from "../../config/onChain/frontContracts";
 import { useAddIntantParcelle } from "../../hooks/mutations/mutationParcelles";
+import { getIntrantsDetails } from "../../utils/intrants";
 
 function IntrantsParcelle() {
   const { id } = useParams();
@@ -80,21 +80,6 @@ function IntrantsParcelle() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const getIntrantsDetails = async (intrants) => {
-    let intrantsDetails = [];
-    for (let intrant of intrants) {
-      const detail = await getFileFromPinata(intrant.cid);
-      const metadata = await getMetadataFromPinata(intrant.cid);
-      intrantsDetails.push({
-        ...intrant,
-        ...detail.data.items,
-        ...metadata.keyvalues,
-        id: metadata.id,
-      });
-    }
-    return intrantsDetails;
   };
 
   const handleChange = (e) => {

@@ -21,6 +21,7 @@ import {
   collecteurProducteurRead,
   getCollecteurProducteurWrite,
 } from "../../config/onChain/frontContracts";
+import { getIntrantsDetails } from "../intrants";
 
 const contrat = await getCollecteurProducteurContract();
 
@@ -365,6 +366,7 @@ export const getRecolte = async (
           ? "IPFS_STORED"
           : "DYNAMIC_CALC", // Indicateur de source
         isProprietaire: true,
+        intrantsUtilises: await getIntrantsDetails(intrantsUtilises), // Recuperer certificat des intrants
       };
     }
     // Pour les anciennes recoltes
@@ -399,7 +401,7 @@ export const getRecolte = async (
         dateRecoltePrecedente: dateRecoltePrecedente, // Date de la récolte précédente
         saison: saison,
         numeroRecolte: numeroRecolte, // Ajouter le numéro de récolte
-        intrantsUtilises: intrantsUtilises,
+        intrantsUtilises: await getIntrantsDetails(intrantsUtilises),
         intrantsSource: recolteIpfs?.data?.items?.intrantsUtilises
           ? "IPFS_STORED"
           : "DYNAMIC_CALC", // Indicateur de source

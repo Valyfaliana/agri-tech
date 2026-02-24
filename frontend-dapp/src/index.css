@@ -210,3 +210,7 @@ header h1, .navbar-brand, .project-title, .main-title {
 .bg-madtx-green {
   background-color: var(--madtx-green);
 }
+
+.bg-madtx-brown {
+  background-color: var(--madtx-brown);
+}

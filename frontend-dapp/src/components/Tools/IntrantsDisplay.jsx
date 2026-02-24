@@ -1,6 +1,6 @@
-/* eslint-disable react/prop-types */
-import { validateIntrantForHarvest } from "../../utils/ipfsUtils";
+import { getIPFSURL } from "../../utils/ipfsUtils";
 
+/* eslint-disable react/prop-types */
 const IntrantsDisplay = ({
   intrants,
   maxVisible = 3,
@@ -49,17 +49,7 @@ const IntrantsDisplay = ({
       )}
       <div className="mt-1">
         {intrants.slice(0, maxVisible).map((intrant, index) => {
-          // Utiliser la fonction de validation dédiée
-          const conformeRegle = validateIntrantForHarvest(
-            intrant,
-            dateRecolte,
-            dateRecoltePrecedente
-          );
-
-          let badgeClass = "bg-success";
-          if (dateRecolte) {
-            badgeClass = conformeRegle ? "bg-success" : "bg-warning text-dark";
-          }
+          let badgeClass = intrant.valider ? "bg-success" : "bg-secondary";
 
           const tooltipText = `${
             intrant.nom || intrant.type || "Intrant"
@@ -67,20 +57,18 @@ const IntrantsDisplay = ({
             intrant.quantite ? ` - Quantité: ${intrant.quantite}` : ""
           }${intrant.unite ? ` ${intrant.unite}` : ""}${
             intrant.description ? ` - ${intrant.description}` : ""
-          }${
-            dateRecolte
-              ? conformeRegle
-                ? " ✓ Conforme à la règle"
-                : " ⚠️ Hors période réglementaire"
-              : ""
-          }`;
+          } - ${intrant.valider ? "✓ certifiée" : "X non certifiée"}`;
 
           return (
-            <span
+            <a
               key={index}
               className={`badge ${badgeClass} me-1 mb-1`}
               title={tooltipText}
-              style={{ cursor: "help" }}
+              style={{ cursor: intrant.valider ? "pointer" : "help" }}
+              onClick={(e) => !intrant.valider && e.preventDefault()} // Non cliquable si non certifier
+              href={intrant.valider ? getIPFSURL(intrant.certificat) : undefined} // Ouvrir la certificat de l'intrant
+              target={"_blank"}
+              rel="noopener noreferrer"
             >
               {intrant.nom || intrant.type || "Intrant"}
               {intrant.quantite && (
@@ -89,10 +77,7 @@ const IntrantsDisplay = ({
                   {intrant.unite || ""})
                 </small>
               )}
-              {dateRecolte && !conformeRegle && (
-                <span className="ms-1">⚠️</span>
-              )}
-            </span>
+            </a>
           );
         })}
         {intrants.length > maxVisible && (

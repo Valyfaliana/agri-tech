@@ -9,10 +9,8 @@ const RecolteCard = ({ recolte }) => {
       <div className="d-flex justify-content-between align-items-center mb-2">
         <h5 className="card-title mb-0">Récolte #{recolte.id}</h5>
         <div>
-          {recolte.cid && recolte.hashTransaction ? (
-            <span className="badge bg-success me-1">IPFS + Merkle</span>
-          ) : recolte.cid ? (
-            <span className="badge bg-warning me-1">IPFS uniquement</span>
+          {recolte.cid ? (
+            <span className="badge bg-success me-1">IPFS</span>
           ) : (
             <span className="badge bg-secondary me-1">
               Données non consolidées
