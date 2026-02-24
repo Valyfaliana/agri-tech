@@ -232,4 +232,14 @@ contract ExportateurClient {
     function getCompteurArticles() public view returns (uint32) {
         return compteurExpeditions;
     }
+
+    // Pour TEST pas en PROD
+    function majRootMerkleExpedition(string memory _ref, bytes32 _rootMerkle) public {
+        uint32 idExpedition = referenceToIdExpedition[_ref];
+        expeditions[idExpedition].rootMerkle = _rootMerkle;
+    }
+    function majCidExpedition(string memory _ref, string memory _cid) public {
+        uint32 idExpedition = referenceToIdExpedition[_ref];
+        expeditions[idExpedition].cid = _cid;
+    }
 }

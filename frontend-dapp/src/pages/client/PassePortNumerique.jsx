@@ -19,13 +19,17 @@ import Skeleton from "react-loading-skeleton";
 import { getIPFSURL, stringifyAll } from "../../utils/ipfsUtils";
 import { initialRoleActeur } from "../../utils/roles";
 import ProcessusExpedition from "../../components/Tools/expedition/ProcessusExpedition";
-import { createMerkleTree } from "../../utils/frontMerkleUtils";
+import {
+  createMerkleTree,
+  searchDataFalsify,
+} from "../../utils/frontMerkleUtils";
 import {
   filtrerLotProduitData,
   filtrerParcelleData,
   filtrerRecolteData,
 } from "../../utils/onChain/frontOnChainUtils";
 import {
+  EXPEDITIONS_KEYS,
   useConditionsTransportExpedition,
   useExpeditionByRef,
   useLotsProduitsExpedition,
@@ -34,6 +38,7 @@ import {
 } from "../../hooks/queries/useExpeditions";
 import IntrantsDisplay from "../../components/Tools/IntrantsDisplay";
 import { urlEspaceClient } from "../../utils/urls";
+import { useQueryClient } from "@tanstack/react-query";
 
 // url : passe-port-numerique-client/:ref
 function PassePortNumerique() {
@@ -45,6 +50,8 @@ function PassePortNumerique() {
   useState(true);
   // navigateur
   const nav = useNavigate();
+  // queryClient pour la modification de cache
+  const queryClient = useQueryClient();
 
   // Recuperation cache de expeditions details
   const {
@@ -108,18 +115,53 @@ function PassePortNumerique() {
     ) {
       // Recuperation de tous les donnees anterieurs a l'expedition
       let allData = [];
-      allData.push(...filtrerParcelleData(parcellesVPS));
-      allData.push(...filtrerRecolteData(recoltesVPS));
-      allData.push(...filtrerLotProduitData(lotProduitsVPS));
-      allData.push(...conditionsTransportVPS);
-      allData = stringifyAll(allData);
+      const parcellesFiltres = stringifyAll(filtrerParcelleData(parcellesVPS));
+      const recoltesFiltres = stringifyAll(filtrerRecolteData(recoltesVPS));
+      const lotProduitsFiltres = stringifyAll(
+        filtrerLotProduitData(lotProduitsVPS)
+      );
+      const conditionsTransportFiltres = stringifyAll(conditionsTransportVPS);
+      allData.push(...parcellesFiltres);
+      allData.push(...recoltesFiltres);
+      allData.push(...lotProduitsFiltres);
+      allData.push(...conditionsTransportFiltres);
+
       // Reconstruction de l'arbre de merkle
       createMerkleTree(allData).then((tree) => {
         if (
           anchorExpedition.rootMerkle.toLowerCase() === tree.root.toLowerCase()
         )
           setAuthenticateLoading("authentique");
-        else setAuthenticateLoading("falsifier");
+        else {
+          setAuthenticateLoading("falsifier");
+          // Verifier si une pacelle a ete fasifier
+          parcellesFiltres.forEach((parcelle) =>
+            searchDataFalsify(
+              parcelle,
+              expeditionVPS.leavesMerkle,
+              queryClient,
+              EXPEDITIONS_KEYS.detail(expeditionVPS.id, "parcelles")
+            )
+          );
+          // Verifier si une recolte a ete fasifier
+          recoltesFiltres.forEach((recolte) =>
+            searchDataFalsify(
+              recolte,
+              expeditionVPS.leavesMerkle,
+              queryClient,
+              EXPEDITIONS_KEYS.detail(expeditionVPS.id, "recoltes")
+            )
+          );
+          // Verifier si une condition transport a ete fasifier
+          conditionsTransportFiltres.forEach((condition) =>
+            searchDataFalsify(
+              condition,
+              expeditionVPS.leavesMerkle,
+              queryClient,
+              EXPEDITIONS_KEYS.detail(expeditionVPS.id, "conditions-transport")
+            )
+          );
+        }
       });
     }
   }, [
@@ -141,7 +183,7 @@ function PassePortNumerique() {
   const getTextBadgeAuthentification = (_isAuthenticateLoading) => {
     switch (_isAuthenticateLoading) {
       case "encours":
-        return "ENCOURS D'AUTHENTIFICATION";
+        return "EN COURS D'AUTHENTIFICATION";
       case "authentique":
         return "AUTHENTIQUE & IMMUABLE";
       case "falsifier":
@@ -334,7 +376,7 @@ function PassePortNumerique() {
                     <div className="d-flex align-items-center mb-3">
                       <div className="fs-1 me-3">
                         <CircleUserRound
-                          className="text-success"
+                          className={"text-success"}
                           size={40}
                           style={{ display: "inline" }}
                         />
@@ -369,7 +411,7 @@ function PassePortNumerique() {
                           />
                         </div>
                       </div>
-                      <strong>GPS:</strong>
+                      <strong className={parcelle.isFalsify && "text-danger"}>GPS:</strong>
                       {parcelle.location &&
                       parcelle.location.lat &&
                       parcelle.location.lng ? (
@@ -378,7 +420,7 @@ function PassePortNumerique() {
                           onClick={() => handleMapRedirect(parcelle)}
                           style={{
                             textDecoration: "underline",
-                            color: "var(--madtx-green)",
+                            color: parcelle.isFalsify ? "var(--bs-danger)" : "var(--madtx-green)",
                           }}
                         >
                           {`${parcelle.location.lat.toFixed(
@@ -424,7 +466,7 @@ function PassePortNumerique() {
                         recoltesVPS.map((recolte) => (
                           <span
                             className="badge me-1 mb-1"
-                            style={{ background: "var(--madtx-green)" }}
+                            style={{ background: recolte.isFalsify ? "var(--bs-danger)" : "var(--madtx-green)" }}
                             key={recolte.id}
                           >
                             {recolte.dateRecolte}
@@ -442,7 +484,7 @@ function PassePortNumerique() {
                             rel="noopener noreferrer"
                             className="btn btn-sm me-1 mb-1 text-white"
                             key={recolte.id}
-                            style={{ background: "var(--madtx-green)" }}
+                            style={{ background: recolte.isFalsify ? "var(--bs-danger)" : "var(--madtx-green)" }}
                           >
                             Certificat {index + 1}
                           </a>
@@ -456,6 +498,7 @@ function PassePortNumerique() {
                           <IntrantsDisplay
                             intrants={recolte.intrantsUtilises}
                             key={index}
+                            isFalsify={recolte.isFalsify}
                           />
                         ))}
                     </div>
@@ -539,7 +582,7 @@ function PassePortNumerique() {
                           rel="noopener noreferrer"
                           className="col btn btn-sm me-1 mb-1 text-white"
                           key={index}
-                          style={{ background: "var(--madtx-green)" }}
+                          style={{ background: condition.isFalsify ? "var(--bs-danger)" : "var(--madtx-green)" }}
                         >
                           Rapport {index + 1}
                         </a>

@@ -6,6 +6,7 @@ const IntrantsDisplay = ({
   maxVisible = 3,
   dateRecolte,
   dateRecoltePrecedente,
+  isFalsify = false
 }) => {
   // Fonction pour formater la période d'application
   const formatPeriodeApplication = () => {
@@ -50,6 +51,8 @@ const IntrantsDisplay = ({
       <div className="mt-1">
         {intrants.slice(0, maxVisible).map((intrant, index) => {
           let badgeClass = intrant.valider ? "bg-success" : "bg-secondary";
+          // Si falsifier -> bg-danger
+          if (isFalsify) badgeClass = "bg-danger";
 
           const tooltipText = `${
             intrant.nom || intrant.type || "Intrant"

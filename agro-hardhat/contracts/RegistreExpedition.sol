@@ -24,4 +24,9 @@ contract RegistreExpedition {
         require(bytes(_ref).length > 0, "Reference vide");
         return expeditionsAncrers[_ref];
     }
+
+    // Pour TEST pas en PROD
+    function majRootMerkleExpedition(string memory _ref, bytes32 _rootMerkle) public {
+        expeditionsAncrers[_ref].rootMerkle = _rootMerkle;
+    }
 }

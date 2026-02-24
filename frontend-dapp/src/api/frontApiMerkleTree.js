@@ -65,3 +65,27 @@ export async function apiGetStructureMerkle(_dataArray) {
     handleErrorAxios(error);
   }
 }
+
+/**
+ * Hasher un data
+ * @param {Object} _data - objets à hasher
+ * @returns {Promise<Object>} Hash recuperer
+ */
+export async function apiHashData(_data) {
+  try {
+    const response = await axiosReady.post(
+      `/api/merkle/hash`,
+      { data: _data },
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        timeout: 10000, // 10 secondes max
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    handleErrorAxios(error);
+  }
+}
