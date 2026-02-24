@@ -6,7 +6,6 @@ import {
   Calendar,
   FileCheck2,
   Database,
-  AlertCircle,
   Fingerprint,
   User,
 } from "lucide-react";
@@ -25,7 +24,6 @@ const ParcelleCard = ({
     location,
     dateRecolte,
     certificatPhytosanitaire,
-    cid,
     hashTransaction,
     photos = [],
     intrants = [],
@@ -112,28 +110,12 @@ const ParcelleCard = ({
   };
 
   const renderStatusBadge = () => {
-    if (cid && hashTransaction) {
-      return (
-        <span className="badge bg-success me-2">
-          <Database size={12} className="me-1" />
-          IPFS + Merkle
-        </span>
-      );
-    } else if (cid) {
-      return (
-        <span className="badge bg-warning me-2">
-          <Database size={12} className="me-1" />
-          IPFS uniquement
-        </span>
-      );
-    } else {
-      return (
-        <span className="badge bg-secondary me-2">
-          <AlertCircle size={12} className="me-1" />
-          Données non consolidées
-        </span>
-      );
-    }
+    return (
+      <span className="badge bg-success me-2">
+        <Database size={12} className="me-1" />
+        IPFS + Merkle
+      </span>
+    );
   };
 
   const handleMapRedirect = () => {

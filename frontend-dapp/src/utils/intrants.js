@@ -13,7 +13,6 @@ export const getIntrantsDetails = async (intrants) => {
       valider: Boolean(metadata.keyvalues.valider == "true"),
     });
   }
-  console.log("Intrant details : ", intrantsDetails);
 
   return intrantsDetails;
 };

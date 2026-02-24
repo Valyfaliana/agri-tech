@@ -15,6 +15,8 @@ import { raccourcirChaine } from "../../utils/stringUtils";
 import { producteurEnPhaseCultureRead } from "../../config/onChain/frontContracts";
 import { useAddIntantParcelle } from "../../hooks/mutations/mutationParcelles";
 import { getIntrantsDetails } from "../../utils/intrants";
+import { useQueryClient } from "@tanstack/react-query";
+import { RECOLTES_KEYS } from "../../hooks/queries/useRecoltes";
 
 function IntrantsParcelle() {
   const { id } = useParams();
@@ -44,6 +46,9 @@ function IntrantsParcelle() {
 
   // useMutation pour l'ajout d'intrant.
   const addIntrantMutation = useAddIntantParcelle();
+
+  // Pour la refetch des recoltes
+    const query = useQueryClient();
 
   useEffect(() => {
     chargerParcelle();
@@ -191,6 +196,8 @@ function IntrantsParcelle() {
 
       setShowModal(false);
       alert(`Intrant ${valide ? "validé" : "rejeté"} avec succès !`);
+      // Refetch tous les recoltes de la cache
+      query.invalidateQueries({ queryKey: RECOLTES_KEYS.all });
     } catch (error) {
       console.error("Erreur lors de la validation de l'intrant:", error);
       alert("Erreur lors de la validation: " + error.message);
@@ -204,17 +211,17 @@ function IntrantsParcelle() {
       <div key={intrant.cid} className="col-md-6 mb-3"> 
         <div
           className={`card ${
-            intrant.valider === "true" ? "border-success" : "border-warning"
+            intrant.valider ? "border-success" : "border-warning"
           }`}
         >
           <div className="card-header d-flex justify-content-between align-items-center">
             <h6 className="mb-0">{intrant.nom}</h6>
             <span
               className={`badge ${
-                intrant.valider === "true" ? "bg-success" : "bg-warning"
+                intrant.valider ? "bg-success" : "bg-warning"
               }`}
             >
-              {intrant.valider === "true" ? "Validé" : "En attente"}
+              {intrant.valider ? "Validé" : "En attente"}
             </span>
           </div>
           <div className="card-body">
@@ -245,7 +252,7 @@ function IntrantsParcelle() {
               {new Date(intrant.timestamp * 1).toLocaleDateString()}
             </p>
 
-            {hasRole(roles, 2) && intrant.valider === "false" && (
+            {hasRole(roles, 2) && !intrant.valider && (
               <button
                 className="btn btn-sm btn-outline-success me-2"
                 onClick={() => {

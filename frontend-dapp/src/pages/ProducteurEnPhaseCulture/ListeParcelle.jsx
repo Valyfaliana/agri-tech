@@ -179,6 +179,9 @@ function MesParcelles() {
                       </div>
                     );
 
+                  // Ne pas afficher si pas de cid et hashTransaction
+                  if (!parcelle.cid || !parcelle.hashTransaction) return null;
+
                   // Afficher parcelle
                   return (
                     <motion.div
