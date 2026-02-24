@@ -76,12 +76,8 @@ function CreerParcelle() {
 
       // Excecute la fn mutation pour forcer le cache a se maj.
       console.log("Avant creation parcelle : ", { location, cidCertificat });
-      const res = await createParcelle.mutateAsync([parcelleData, location, cidCertificat]);
-      if (!res)
-        setError(
-          "Impossible de créer la parcelle. Veuillez réessayer plus tard."
-        );
-      else navigate("/mes-parcelles");
+      await createParcelle.mutateAsync([parcelleData, location, cidCertificat]);
+      navigate("/mes-parcelles");
     } catch (error) {
       console.error("Erreur lors de la création de la parcelle:", error);
       setError(

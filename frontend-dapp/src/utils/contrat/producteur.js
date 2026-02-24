@@ -232,6 +232,6 @@ export const createParcelle = async (parcelleData, location, cidCertificat) => {
       console.log("🧹 Nettoyage: suppression parcelle IPFS");
       deleteFromIPFSByCid(parcelleCid);
     }
-    return false;
+    throw new Error("Erreur creation parcelle.");
   }
 };
