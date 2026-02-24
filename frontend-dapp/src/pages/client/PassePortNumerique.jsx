@@ -33,6 +33,7 @@ import {
   useRecoltesExpedition,
 } from "../../hooks/queries/useExpeditions";
 import IntrantsDisplay from "../../components/Tools/IntrantsDisplay";
+import { urlEspaceClient } from "../../utils/urls";
 
 // url : passe-port-numerique-client/:ref
 function PassePortNumerique() {
@@ -286,10 +287,11 @@ function PassePortNumerique() {
                   {timestampToDate(anchorExpedition.horodatage)}
                 </p>
               </div>
+              {/* Qrcode */}
               <div className="col-md-4 text-end">
                 <div className="bg-light rounded text-end">
                   <QRCode
-                    value={URL_BLOCK_SCAN + anchorExpedition.txHash}
+                    value={urlEspaceClient + anchorExpedition.ref}
                     size={90}
                   />
                 </div>

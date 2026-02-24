@@ -20,6 +20,7 @@ import {
   useRecoltesExpedition,
 } from "../../hooks/queries/useExpeditions";
 import Skeleton from "react-loading-skeleton";
+import { urlEspaceClient } from "../../utils/urls";
 
 const DetailsExpedition = () => {
   const { reference } = useParams();
@@ -31,12 +32,6 @@ const DetailsExpedition = () => {
   const [showProduits, setShowProduits] = useState(true);
   const [showLogistique, setShowLogistique] = useState(true);
   const [showArbreMerkle, setShowArbreMerkle] = useState(true);
-
-  const urlEspaceClient =
-    window.location.protocol +
-    "//" +
-    window.location.host +
-    "/client-detail-expedition/";
 
   const nav = useNavigate();
 
@@ -86,7 +81,6 @@ const DetailsExpedition = () => {
     <div className="container py-4">
       <div className="row">
         <div className="col-12">
-          {/* Details expedition */}
           {isFetchingExpedition ? (
             <div
               className="card shadow-sm mb-4"
@@ -99,6 +93,7 @@ const DetailsExpedition = () => {
               />
             </div>
           ) : (
+            /* Details expedition */
             <div
               className="card shadow-sm p-4 mb-4 bg-light"
               style={{ width: "100%", margin: "0 auto" }}
@@ -119,6 +114,7 @@ const DetailsExpedition = () => {
                     {expedition.ref || "N/A"}
                   </p>
                 </div>
+                {/* Qrcode */}
                 <div className="col-md-6 text-end">
                   <QRCode value={urlEspaceClient + expedition.ref} size={100} />
                 </div>
