@@ -9,7 +9,7 @@ export function useCreateExpedition() {
 
   return useMutation({
     mutationFn: async (args) =>
-      await ajouterExpedition(args.idCommandes, args.prix, args.cid),
+      await ajouterExpedition(args.idCommandes, args.prix, args.metadata),
 
     onSuccess: () => {
       // Refetch la cache de compteur expedition

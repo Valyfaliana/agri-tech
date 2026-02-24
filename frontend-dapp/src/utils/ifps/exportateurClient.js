@@ -8,21 +8,16 @@ import { uploadConsolidatedData } from "../ipfsUtils";
  * @param {string} _destination
  * @param {string} _typeTransport
  */
-export const uploadExpedition = async (
-  _nomProduit,
-  _dateExpedition,
-  _lieuDepart,
-  _destination,
-  _typeTransport
-) => {
+export const uploadExpedition = async (metadata) => {
   try {
     const expeditionConsolidee = {
       type: "expedition",
-      nomProduit: _nomProduit,
-      dateExpedition: _dateExpedition,
-      lieuDepart: _lieuDepart,
-      destination: _destination,
-      typeTransport: _typeTransport,
+      nomProduit: metadata.nomProduit,
+      dateExpedition: metadata.dateExpedition,
+      lieuDepart: metadata.lieuDepart,
+      destination: metadata.destination,
+      typeTransport: metadata.typeTransport,
+      leavesMerkle: metadata.leavesMerkle,
       timestamp: Date.now(),
       version: "1.0",
     };

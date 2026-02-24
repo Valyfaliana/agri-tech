@@ -11,7 +11,6 @@ import {
   LucideTruck,
   Fingerprint,
 } from "lucide-react";
-import { uploadExpedition } from "../../utils/ifps/exportateurClient";
 import { useNavigate } from "react-router-dom";
 import { deleteFromIPFSByCid, getIPFSURL } from "../../utils/ipfsUtils";
 import { AnimatePresence, motion } from "framer-motion";
@@ -171,21 +170,20 @@ function StockExportateur() {
         return;
       }
 
-      // creer donnee article sur ipfs
-      const ipfsArticle = await uploadExpedition(
+      // creer metadata expedition pour
+      let metadata = {
         nomProduit,
         dateExpedition,
         lieuDepart,
         destination,
-        typeTransport
-      );
-      cid = ipfsArticle.cid;
+        typeTransport,
+      };
 
       // creer article on-chain
       await createMutation.mutateAsync({
         idCommandes: selectedStocks,
         prix: prixVente,
-        cid: ipfsArticle.cid,
+        metadata: metadata,
       });
 
       setShowShipmentModal(false);

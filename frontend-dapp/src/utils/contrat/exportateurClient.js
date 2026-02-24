@@ -28,6 +28,7 @@ import {
   getExportateurClientWrite,
 } from "../../config/onChain/frontContracts";
 import { hasRole } from "../roles";
+import { uploadExpedition } from "../ifps/exportateurClient";
 
 const collecteurExportateur = await getCollecteurExportateurContract();
 
@@ -35,9 +36,13 @@ const collecteurExportateur = await getCollecteurExportateurContract();
  *
  * @param {Array} _idCommandeProduits commandes produits que forme l'article
  * @param {number} _prix
- * @param {string} _cid pour stocker les data sup de l'article
+ * @param {Object} _metadata pour stocker les data sup de l'expedition
  */
-export const ajouterExpedition = async (_idCommandeProduits, _prix, _cid) => {
+export const ajouterExpedition = async (
+  _idCommandeProduits,
+  _prix,
+  _metadata
+) => {
   // CALCULER LE ROOT MERKLE A L'ARTICLE.
   console.log("Recuperation des data pour merkle root...");
   const allData = await getAllDataAnterieur(_idCommandeProduits);
@@ -45,17 +50,28 @@ export const ajouterExpedition = async (_idCommandeProduits, _prix, _cid) => {
   const merkleRoot = tree.root;
   console.log("Merkle root obtenue : ", merkleRoot);
 
+  // Ajouter leaves a metadata
+  const metadata = { ..._metadata, leavesMerkle: tree.leaves };
+
   const exportateurClient = await getExportateurClientWrite();
+
+  // Pour stocker cid ipfs expedition
+  let cid;
+
   try {
+    // Uploader metadata sur ipfs
+    const resIpfs = await uploadExpedition(metadata);
+    cid = resIpfs.cid;
+
     const res = await exportateurClient.write("ajouterExpedition", [
       _idCommandeProduits,
       _prix,
-      _cid,
+      cid,
       merkleRoot,
     ]);
 
     // ajouter hash transaction aux keyvalues du fichier sur ipfs
-    await ajouterKeyValuesFileIpfs(_cid, { hashTransaction: res.hash });
+    await ajouterKeyValuesFileIpfs(cid, { hashTransaction: res.hash });
     console.log("Ajout de keyvalues a ipfs :", true);
 
     return res;
@@ -63,7 +79,7 @@ export const ajouterExpedition = async (_idCommandeProduits, _prix, _cid) => {
     console.error("Creation d'une article : ", error);
 
     // supprimer le fichier ipfs si erreur
-    if (_cid !== "") deleteFromIPFSByCid(_cid);
+    if (cid !== "") deleteFromIPFSByCid(cid);
 
     throw new Error("Creation article.");
   }
@@ -92,7 +108,6 @@ export const getAllDataAnterieur = async (_idCommandeProduits) => {
   const conditionsTransport = await getConditionsTransportExpedition({
     idCommandeProduit: _idCommandeProduits,
   });
-  console.log("Conditions transport filtrers : ", conditionsTransport);
   allData.push(...conditionsTransport);
 
   return stringifyAll(allData);
@@ -290,7 +305,8 @@ export const getExpedition = async (id, roles = [], account = "") => {
 
     // ignore les expeditions n'appartenant pas a l'exportateur et non certificateur
     if (
-      hasRole(roles, 6) && !hasRole(roles, 2) && 
+      hasRole(roles, 6) &&
+      !hasRole(roles, 2) &&
       account.toLowerCase() !== exp.exportateur.toLowerCase()
     )
       return { isProprietaire: false };
